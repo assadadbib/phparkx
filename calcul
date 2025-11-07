@@ -1,0 +1,34 @@
+<?php
+function calculateTotal($cart) {
+    $total = 0;
+
+    // Loop through each product in the cart
+    foreach ($cart as $item) {
+        $name = $item['name'];
+        $price = $item['price'];
+        $quantity = $item['quantity'];
+
+        // Apply 5% discount if quantity > 5
+        if ($quantity > 5) {
+            $price = $price * 0.95; // 5% off that product
+        }
+
+        $total += $price * $quantity;
+    }
+
+    if ($total > 100) {
+        $total *= 0.90; // 10% off total
+    }
+
+    return $total;
+}
+
+// Example usage:
+$cart = [
+    ['name' => 'Apples',  'price' => 10, 'quantity' => 3],
+    ['name' => 'Bananas', 'price' => 8,  'quantity' => 6], // gets 5% off
+    ['name' => 'Milk',    'price' => 20, 'quantity' => 2]
+];
+
+echo "Total Price: $" . calculateTotal($cart);
+?>
